@@ -98,8 +98,8 @@
   "scripts": {
     "validate-sitemaps": "node scripts/validateSitemaps.mjs",
     "sync-sitemap-index": "node scripts/validateSitemaps.mjs && cp public/sitemaps/sitemap_index.xml public/sitemap.xml",
-    "dev": "pnpm sync-sitemap-index && vite",
-    "start": "pnpm sync-sitemap-index && HTTPS=true vite",
+    "dev": "pnpm sync-sitemap-index && vite --host 127.0.0.1",
+    "start": "pnpm sync-sitemap-index && HTTPS=true vite --host 127.0.0.1",
     "build": "pnpm sync-sitemap-index && vite build",
     "profile:bundle": "pnpm sync-sitemap-index && BUNDLE_ANALYZER=true vite build",
     "test": "vitest run",
@@ -148,9 +148,9 @@
     "tailwindcss": "^4.2.2",
     "tsconfig": "7.0.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "vite": "^6.3.5",
+    "vite": "^6.4.6",
     "vite-plugin-node-polyfills": "^0.25.0",
-    "vitest": "^3.1.1",
+    "vitest": "^3.2.7",
     "@typescript/native": "npm:typescript@^7.0.2"
   }
 }

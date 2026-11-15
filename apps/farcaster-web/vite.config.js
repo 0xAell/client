@@ -26,7 +26,11 @@ export default defineConfig({
     },
   },
   server: {
+    host: '127.0.0.1',
     https: httpsEnabled,
+  },
+  preview: {
+    host: '127.0.0.1',
   },
   build: {
     sourcemap: 'hidden',
