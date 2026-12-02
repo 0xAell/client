@@ -33,6 +33,6 @@
     "@noble/hashes": "^2.0.1",
     "farcaster-cryptography": "workspace:*",
     "futoin-hkdf": "1.5.3",
-    "sjcl": "1.0.8"
+    "sjcl": "1.0.9"
   }
 }
