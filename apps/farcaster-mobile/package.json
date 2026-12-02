@@ -253,7 +253,7 @@
     "minimist": "1.2.8",
     "plist": "3.1.0",
     "react-test-renderer": "19.2.0",
-    "simple-git": "3.36.0",
+    "simple-git": "4.0.2",
     "stream-browserify": "3.0.0",
     "ts-node": "10.9.1",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
