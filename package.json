@@ -93,7 +93,19 @@
       "@typescript-eslint/utils>typescript": "npm:@typescript/typescript6@^6.0.2",
       "@typescript-eslint/type-utils>typescript": "npm:@typescript/typescript6@^6.0.2",
       "@typescript-eslint/project-service>typescript": "npm:@typescript/typescript6@^6.0.2",
-      "@typescript-eslint/tsconfig-utils>typescript": "npm:@typescript/typescript6@^6.0.2"
+      "@typescript-eslint/tsconfig-utils>typescript": "npm:@typescript/typescript6@^6.0.2",
+      "@rushstack/package-extractor>minimatch@3": "3.1.5",
+      "pnpm-sync-lib>yaml@2": "2.8.3",
+      "@coinbase/wallet-mobile-sdk>bn.js": "5.2.3",
+      "immutable@3.7.6": "3.8.4",
+      "external-editor>tmp": "0.2.7",
+      "@draft-js-plugins/linkify>linkify-it": "5.0.2",
+      "@firebase/firestore>@grpc/grpc-js@1.9": "1.13.6",
+      "react-native-easy-markdown>simple-markdown": "0.6.1",
+      "mermaid>katex": "0.18.2",
+      "tsx@4.21.0": "4.23.15",
+      "@opentelemetry/core@2.2.0": "2.8.0",
+      "@opentelemetry/core@2.7.0": "2.8.0"
     },
     "packageExtensions": {
       "eslint-config-custom": {
