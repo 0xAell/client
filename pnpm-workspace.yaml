@@ -31,7 +31,6 @@ overrides:
 
 onlyBuiltDependencies:
   - '@shopify/react-native-skia'
-  - bigint-buffer
   - bufferutil
   - core-js
   - cpu-features
