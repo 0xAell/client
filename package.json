@@ -122,6 +122,10 @@
       }
     },
     "patchedDependencies": {
+      "@ethersproject/signing-key@5.8.0": "patches/@ethersproject__signing-key@5.8.0.patch",
+      "zod@4.6.6": "patches/zod@4.6.6.patch",
+      "zod@3.25.76": "patches/zod@3.25.76.patch",
+      "elliptic@6.6.1": "patches/elliptic@6.6.1.patch",
       "babel-plugin-module-resolver@5.0.3": "patches/babel-plugin-module-resolver@5.0.3.patch",
       "metro@0.83.7": "patches/metro-0.83.7.patch",
       "metro@0.83.6": "patches/metro-0.83.6.patch",
