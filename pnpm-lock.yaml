@@ -752,7 +752,7 @@ importers:
         version: 55.0.17(@babel/core@7.29.6)(@typescript/typescript6@6.0.2)(bufferutil@4.1.0)(expo@55.0.24)(jest@29.7.0(@types/node@18.19.130)(ts-node@10.9.1(@types/node@18.19.130)(@typescript/typescript6@6.0.2)))(react-native@0.83.6(@babel/core@7.29.6)(@react-native/metro-config@0.74.89(@babel/core@7.29.6)(@babel/preset-env@7.29.2(@babel/core@7.29.6))(bufferutil@4.1.0)(utf-8-validate@6.0.6))(@types/react@19.2.14)(bufferutil@4.1.0)(react@19.2.0)(utf-8-validate@6.0.6))(react@19.2.0)(utf-8-validate@6.0.6)
       metro:
         specifier: ~0.83.5
-        version: 0.83.6(bufferutil@4.1.0)(utf-8-validate@6.0.6)
+        version: 0.83.6(patch_hash=4973cd7155a9802aebeadad8943c294bbca18158dd038c46890afd780975c8b7)(bufferutil@4.1.0)(utf-8-validate@6.0.6)
       minimist:
         specifier: 1.2.8
         version: 1.2.8
