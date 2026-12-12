@@ -35,14 +35,17 @@ const DirectCastRichAnnouncementCTA: React.FC<DirectCastRichAnnouncementCTAProps
         target: payload.actionTarget,
       });
 
-      if (
-        payload.actionTarget.startsWith('https://warpcast.com') ||
-        payload.actionTarget.startsWith('https://farcaster.xyz') ||
-        payload.actionTarget.startsWith('farcaster://')
-      ) {
-        try {
-          const parsedUrl = new URL(payload.actionTarget);
-
+      try {
+        const parsedUrl = new URL(payload.actionTarget);
+        if (
+          !parsedUrl.username &&
+          !parsedUrl.password &&
+          ((parsedUrl.protocol === 'https:' &&
+            (parsedUrl.host === 'warpcast.com' ||
+              parsedUrl.host === 'farcaster.xyz')) ||
+            (parsedUrl.protocol === 'farcaster:' &&
+              payload.actionTarget.startsWith('farcaster://')))
+        ) {
           const universalLinkResult = resolveUniversalLink({
             url: parsedUrl.href,
             pathname: parsedUrl.pathname,
@@ -61,9 +64,9 @@ const DirectCastRichAnnouncementCTA: React.FC<DirectCastRichAnnouncementCTAProps
               universalLinkResult.params,
             );
           }
-        } catch {
-          // No-op fallback to in-app open below
         }
+      } catch {
+        // Fall back to the in-app browser for an unrecognized target.
       }
 
       void openBrowserAsync(payload.actionTarget, {

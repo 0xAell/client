@@ -218,9 +218,9 @@ function getFarcasterApiUserErrorMessage(
 }
 
 function sanitizeFarcasterClientShortMessage(shortMessage: string): string {
-  const match = shortMessage.match(/^[a-zA-Z0-9_]+\s+\d{3}\s+-\s+(.+)$/s);
-  if (match?.[1]) {
-    return match[1].trim();
+  const prefix = shortMessage.match(/^[a-zA-Z0-9_]+\s+\d{3}\s+-\s/);
+  if (prefix && prefix[0].length < shortMessage.length) {
+    return shortMessage.slice(prefix[0].length).trim();
   }
 
   return shortMessage;

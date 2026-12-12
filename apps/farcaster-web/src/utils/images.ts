@@ -4,7 +4,7 @@ const CLOUDINARY_PREFIX =
   'https://res.cloudinary.com/merkle-manufactory/image/fetch';
 const WRPCDN_PREFIX = 'https://wrpcd.net/cdn-cgi/image';
 const WRPCDN_REGEX =
-  /^https:\/\/wrpcd.net\/cdn-cgi\/image\/(?<options>[^/]+)\/(?<originalUrl>.*)$/;
+  /^https:\/\/wrpcd\.net\/cdn-cgi\/image\/(?<options>[^/]+)\/(?<originalUrl>.*)$/;
 
 function applyCloudflarePath(
   url: undefined,
@@ -51,7 +51,7 @@ function applyCloudflarePath(
   ].join(',');
 
   if (
-    url.startsWith(WARPCAST_CLOUDFLARE_CDN_PREFIX) &&
+    url.startsWith(`${WARPCAST_CLOUDFLARE_CDN_PREFIX}/`) &&
     (url.endsWith('/original') ||
       url.endsWith('/rectcontain1') ||
       url.endsWith('/rectcontain2') ||
@@ -89,8 +89,8 @@ function applyCloudflarePath(
   // Cloudflare image but not Warpcast - Cloudflare won't allow re-transform so attempt
   // to transform from those serving these images.
   if (
-    url.startsWith('https://imagedelivery.net') &&
-    url.indexOf('BXluQx4ige9GuW0Ia56BHw') === -1
+    url.startsWith('https://imagedelivery.net/') &&
+    !url.startsWith(`${WARPCAST_CLOUDFLARE_CDN_PREFIX}/`)
   ) {
     return url
       .replace('/original', `/${transforms}`)

@@ -12,13 +12,10 @@ function useRedirectToWarpcastMobile() {
     if (
       !isSignedIn &&
       userIsOnMobile &&
-      window.location.href.indexOf('https://farcaster.xyz/') !== -1
+      window.location.origin === 'https://farcaster.xyz'
     ) {
       // eslint-disable-next-line no-restricted-syntax
-      window.location.href = window.location.href.replace(
-        'https://farcaster.xyz/',
-        'farcaster://',
-      );
+      window.location.href = `farcaster://${window.location.pathname.slice(1)}${window.location.search}${window.location.hash}`;
     }
   }, [isSignedIn]);
 

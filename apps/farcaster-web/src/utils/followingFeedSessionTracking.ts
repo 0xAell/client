@@ -1,4 +1,5 @@
 import { AnalyticsEvent } from 'farcaster-analytics';
+import { v4 } from 'uuid';
 
 import { AnalyticsEventData } from '~/types';
 
@@ -58,14 +59,6 @@ const pauseFollowingFeedSession = () => {
   followingFeedSessionActiveStartedAt = undefined;
 };
 
-const buildFollowingFeedSessionId = () => {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-    return crypto.randomUUID();
-  }
-
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-};
-
 const openFollowingFeedSession = ({
   trackEvent,
   props,
@@ -90,7 +83,7 @@ const openFollowingFeedSession = ({
   followingFeedSessionStartedAt = Date.now();
   followingFeedSessionActiveStartedAt = followingFeedSessionStartedAt;
   followingFeedSessionDurationMs = 0;
-  followingFeedSessionId = buildFollowingFeedSessionId();
+  followingFeedSessionId = v4();
   followingFeedSessionFirstInteractionTracked = false;
   followingFeedSessionProps = {
     ...props,

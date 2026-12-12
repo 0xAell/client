@@ -83,17 +83,34 @@ function buildQueryParams(pathParamNames: string[], hasQueryParams: boolean) {
     return 'params';
   }
 
-  return `Object.fromEntries(Object.entries(params).filter(([key]) => !${JSON.stringify(
-    pathParamNames,
-  )}.includes(key))) as RequestParams`;
+  // Emit only identifier tokens, never arbitrary data from the route document.
+  const literals = pathParamNames.map((name) => {
+    if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(name)) {
+      throw new Error('Invalid route parameter');
+    }
+    return `"${name}"`;
+  });
+  return `Object.fromEntries(Object.entries(params).filter(([key]) => ![${literals.join(',')}].includes(key))) as RequestParams`;
 }
 
-for (const path in routes) {
-  for (const untypedMethod in routes[path]) {
+for (const path of Object.keys(routes)) {
+  if (!/^\/[A-Za-z0-9_./:*-]*$/.test(path)) {
+    throw new Error('Invalid route path');
+  }
+  for (const untypedMethod of Object.keys(routes[path])) {
+    if (!['GET', 'POST', 'PUT', 'PATCH', 'DELETE'].includes(untypedMethod)) {
+      throw new Error('Invalid route method');
+    }
     const method = untypedMethod as HTTPMethod;
     const { body, description, handler, paginated, query, response } =
       routes[path][method];
 
+    if (
+      !/^[A-Za-z_][A-Za-z0-9_]*$/.test(handler) ||
+      description.includes('*/')
+    ) {
+      throw new Error('Invalid route handler or documentation');
+    }
     const pathParamNames = getPathParamNames(path);
     const hasPathParams = pathParamNames.length > 0;
     const hasQueryParams = !!(query || paginated);
@@ -142,7 +159,7 @@ for (const path in routes) {
     const returnType =
       response && response !== 'any'
         ? `Api${upperFirst(handler)}${Object.keys(response).find((code) =>
-            code.startsWith('2'),
+            /^2\d{2}$/.test(code),
           )}Response`
         : undefined;
 

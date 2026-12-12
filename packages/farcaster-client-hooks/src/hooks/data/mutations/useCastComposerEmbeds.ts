@@ -107,6 +107,21 @@ export const IMAGE_VIDEO_PICKER_EXTENSIONS = IMAGE_EXTENSIONS.concat(
   .map((ext) => `.${ext}`)
   .join(',');
 
+function isFarcasterEmbedUrl(value: string): boolean {
+  try {
+    const { protocol, hostname } = new URL(value);
+    return (
+      (protocol === 'https:' || protocol === 'http:') &&
+      (hostname === 'warpcast.com' ||
+        hostname.endsWith('.warpcast.com') ||
+        hostname === 'farcaster.xyz' ||
+        hostname.endsWith('.farcaster.xyz'))
+    );
+  } catch {
+    return false;
+  }
+}
+
 const formatFullPercent = (ratio: number) => {
   return `${(ratio * 100).toFixed(0)}%`;
 };
@@ -1859,10 +1874,7 @@ export const useCastComposerEmbeds = ({
         seenNormalizedRequestUrls.add(norm);
         allEmbedUrls[castLocalKey].push(url);
         // Don't eagerly cache Farcaster URLs so we get better quote cast views
-        if (
-          url.indexOf('warpcast.com') !== -1 ||
-          url.indexOf('farcaster.xyz') !== -1
-        ) {
+        if (isFarcasterEmbedUrl(url)) {
           someUrlEmbedMissingFromCache = true;
           continue;
         }

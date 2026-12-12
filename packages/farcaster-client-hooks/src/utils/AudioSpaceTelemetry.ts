@@ -86,7 +86,10 @@ const DEDUPE_PRUNE_AGE_MS = 5 * 60 * 1000;
 const DEDUPE_MAX_ENTRIES = 1000;
 
 function randomSuffix() {
-  return Math.random().toString(36).slice(2, 10);
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join(
+    '',
+  );
 }
 
 export function createAudioSpaceTelemetryId(prefix: string) {

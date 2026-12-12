@@ -6,16 +6,24 @@ import {
   getDeprecatedCastURL,
 } from 'farcaster-client-data';
 
+const stripTrailingSlashes = (value: string): string => {
+  let end = value.length;
+  while (end > 0 && value[end - 1] === '/') {
+    end--;
+  }
+  return value.slice(0, end);
+};
+
 const normalizeUrl = (url: string) => {
   try {
     const parsed = new URL(url);
     parsed.hash = '';
     if (parsed.pathname.length > 1) {
-      parsed.pathname = parsed.pathname.replace(/\/+$/, '');
+      parsed.pathname = stripTrailingSlashes(parsed.pathname);
     }
     return parsed.toString();
   } catch {
-    return url.replace(/\/+$/, '');
+    return stripTrailingSlashes(url);
   }
 };
 

@@ -1,4 +1,5 @@
 import { AnalyticsEvent } from 'farcaster-analytics';
+import { v4 } from 'uuid';
 
 import { AnalyticsEventData } from '~/types';
 
@@ -57,14 +58,6 @@ const pauseHomeFeedSession = () => {
   homeFeedSessionActiveStartedAt = undefined;
 };
 
-const buildHomeFeedSessionId = () => {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-    return crypto.randomUUID();
-  }
-
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-};
-
 const openHomeFeedSession = ({
   trackEvent,
   props,
@@ -89,7 +82,7 @@ const openHomeFeedSession = ({
   homeFeedSessionStartedAt = Date.now();
   homeFeedSessionActiveStartedAt = homeFeedSessionStartedAt;
   homeFeedSessionDurationMs = 0;
-  homeFeedSessionId = buildHomeFeedSessionId();
+  homeFeedSessionId = v4();
   homeFeedSessionFirstInteractionTracked = false;
   homeFeedSessionProps = {
     ...props,

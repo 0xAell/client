@@ -132,11 +132,13 @@ const ChannelManageDetailsScreen = buildScreen<ChannelManageDetailsScreenProps>(
         }
 
         if (name !== channel.name) {
-          params.name = name.trim().replace('\n', ' ');
+          params.name = name.trim().replace(/[\r\n\u2028\u2029]+/g, ' ');
         }
 
         if (description !== channel.description) {
-          params.description = description.trim().replace('\n', ' ');
+          params.description = description
+            .trim()
+            .replace(/[\r\n\u2028\u2029]+/g, ' ');
         }
 
         if (
@@ -154,7 +156,9 @@ const ChannelManageDetailsScreen = buildScreen<ChannelManageDetailsScreenProps>(
         }
 
         if (description !== channel.description) {
-          params.description = description.trim().replace('\n', ' ');
+          params.description = description
+            .trim()
+            .replace(/[\r\n\u2028\u2029]+/g, ' ');
         }
 
         if (Object.keys(params).length > 0) {

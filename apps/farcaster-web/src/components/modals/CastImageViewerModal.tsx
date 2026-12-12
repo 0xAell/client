@@ -178,8 +178,19 @@ export const CastImageViewerModal: React.FC<CastImageViewerModalProps> =
       }
 
       // Add quality parameters for common image hosts if not already present
-      if (url.includes('cloudinary.com') && !url.includes('q=')) {
-        return url + (url.includes('?') ? '&q=100' : '?q=100');
+      try {
+        const parsed = new URL(url);
+        if (
+          parsed.protocol === 'https:' &&
+          (parsed.hostname === 'cloudinary.com' ||
+            parsed.hostname.endsWith('.cloudinary.com')) &&
+          !parsed.searchParams.has('q')
+        ) {
+          parsed.searchParams.set('q', '100');
+          return parsed.href;
+        }
+      } catch {
+        // Local assets and relative paths have no remote quality settings.
       }
 
       return url;

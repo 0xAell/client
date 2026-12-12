@@ -106,4 +106,15 @@ describe('quoteCastUrls', () => {
       }).urls,
     ).toEqual([]);
   });
+
+  it('normalizes trailing slashes on parsed and relative URLs', () => {
+    const quoteCastUrls = new Set(['https://farcaster.xyz/feed', 'relative']);
+    expect(
+      isQuoteCastUrl({
+        url: 'https://farcaster.xyz/feed//#section',
+        quoteCastUrls,
+      }),
+    ).toBe(true);
+    expect(isQuoteCastUrl({ url: 'relative//', quoteCastUrls })).toBe(true);
+  });
 });
