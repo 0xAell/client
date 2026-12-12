@@ -132,4 +132,17 @@ describe('HtmlMetadata', () => {
     expect(metadata.ogTitle).toBe('Farcaster');
     expect(metadata.ogImageUrlString).toBe('https://farcaster.xyz/og.png');
   });
+
+  it('keeps quoted attribute values and entity decoding within their tags', () => {
+    const metadata = HtmlMetadata.construct(
+      '<meta content="Salt &amp; pepper" name="description">' +
+        '<META property="og:title" content="5 > 4">' +
+        "<link rel='icon' href='art.png'>" +
+        '<title>Art &amp; Music</title>',
+    );
+    expect(metadata.description).toBe('Salt & pepper');
+    expect(metadata.ogTitle).toBe('5 > 4');
+    expect(metadata.faviconUrlString).toBe('art.png');
+    expect(metadata.titleTag).toBe('Art & Music');
+  });
 });

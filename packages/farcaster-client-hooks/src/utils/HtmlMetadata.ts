@@ -11,14 +11,6 @@ type HtmlMetadataInit = {
   articleModifiedDateString?: string;
 };
 
-const TITLE_REGEX = /<\s*title[^>]*>(.*?)<\s*\/title[^>]*>/is;
-const FAVICON_REGEX =
-  /<\s*link[^>]*rel\s*=\s*"\s*(?:shortcut\s+)?icon\s*"[^>]*>/is;
-const FAVICON_URL_REGEX = /href\s*=\s*"([^"]*)"/i;
-const META_DESCRIPTION_REGEX =
-  /<\s*meta[^>]*name\s*=\s*"\s*description[^"]*"[^>]*>/is;
-const META_PROPERTY_REGEX = /<\s*meta[^>]*property\s*=\s*"\s*([^"]+?)"[^>]*>/gi;
-const META_CONTENT_REGEX = /content\s*=\s*"([^"]*?)"/i;
 const HTML_ENTITY_REGEX = /&(#x?[0-9a-f]+|[a-z]+);?/gi;
 
 const HTML_ENTITY_MAP: Record<string, string> = {
@@ -39,20 +31,20 @@ const decodeHtmlEntities = (value: string): string => {
 
 const decodeHtmlEntity = (entity: string): string | undefined => {
   const lower = entity.toLowerCase();
-  if (lower in HTML_ENTITY_MAP) {
+  if (Object.prototype.hasOwnProperty.call(HTML_ENTITY_MAP, lower)) {
     return HTML_ENTITY_MAP[lower];
   }
 
   if (lower.startsWith('#x')) {
     const hex = lower.slice(2);
     const codePoint = Number.parseInt(hex, 16);
-    if (!Number.isNaN(codePoint)) {
+    if (codePoint >= 0 && codePoint <= 0x10ffff) {
       return String.fromCodePoint(codePoint);
     }
   } else if (lower.startsWith('#')) {
     const decimal = lower.slice(1);
     const codePoint = Number.parseInt(decimal, 10);
-    if (!Number.isNaN(codePoint)) {
+    if (codePoint >= 0 && codePoint <= 0x10ffff) {
       return String.fromCodePoint(codePoint);
     }
   }
@@ -86,11 +78,12 @@ class HtmlMetadata {
   }
 
   static construct(rawHtml: string): HtmlMetadata {
-    const metaProperties = parseMetaProperties(rawHtml);
+    const { titleTag, faviconUrlString, description, metaProperties } =
+      parseTags(rawHtml);
     return new HtmlMetadata({
-      titleTag: parseTitle(rawHtml),
-      faviconUrlString: parseFaviconUrl(rawHtml),
-      description: parseDescription(rawHtml),
+      titleTag,
+      faviconUrlString,
+      description,
       ogTitle: metaProperties.get('og:title'),
       ogDescription: metaProperties.get('og:description'),
       ogImageUrlString:
@@ -103,63 +96,61 @@ class HtmlMetadata {
   }
 }
 
-const parseTitle = (rawHtml: string): string | undefined => {
-  const match = TITLE_REGEX.exec(rawHtml);
-  if (!match || typeof match[1] !== 'string') {
-    return undefined;
-  }
+// Keep each match inside one tag. A new '<' ends a malformed tag rather
+// than making every earlier opening tag rescan the rest of the document.
+const parseTags = (rawHtml: string) => {
+  const tags = /<\s*(\/?title|link|meta)\b((?:[^<>"']|"[^"<]*"|'[^'<]*')*)>/gi;
+  const metaProperties = new Map<string, string>();
+  let titleStart: number | undefined;
+  let titleTag: string | undefined;
+  let faviconUrlString: string | undefined;
+  let description: string | undefined;
 
-  return decodeHtmlEntities(match[1]).trim();
-};
-
-const parseFaviconUrl = (rawHtml: string): string | undefined => {
-  const linkMatch = FAVICON_REGEX.exec(rawHtml);
-  if (!linkMatch) {
-    return undefined;
-  }
-
-  const hrefMatch = FAVICON_URL_REGEX.exec(linkMatch[0]);
-  if (!hrefMatch || typeof hrefMatch[1] !== 'string') {
-    return undefined;
-  }
-
-  return decodeHtmlEntities(hrefMatch[1]).trim();
-};
-
-const parseDescription = (rawHtml: string): string | undefined => {
-  const metaMatch = META_DESCRIPTION_REGEX.exec(rawHtml);
-  if (!metaMatch) {
-    return undefined;
-  }
-
-  const contentMatch = META_CONTENT_REGEX.exec(metaMatch[0]);
-  if (!contentMatch || typeof contentMatch[1] !== 'string') {
-    return undefined;
-  }
-
-  return decodeHtmlEntities(contentMatch[1]).trim();
-};
-
-const parseMetaProperties = (rawHtml: string): Map<string, string> => {
-  const result = new Map<string, string>();
-
-  let match: RegExpExecArray | null;
-  while ((match = META_PROPERTY_REGEX.exec(rawHtml)) !== null) {
-    const property = match[1];
-    if (!property || result.has(property)) {
+  for (const match of rawHtml.matchAll(tags)) {
+    const tag = match[1].toLowerCase();
+    if (tag === 'title') {
+      titleStart ??= match.index + match[0].length;
+      continue;
+    }
+    if (tag === '/title') {
+      if (titleStart !== undefined && titleTag === undefined) {
+        titleTag = decodeHtmlEntities(
+          rawHtml.slice(titleStart, match.index),
+        ).trim();
+      }
       continue;
     }
 
-    const fullTag = match[0];
-    const contentMatch = META_CONTENT_REGEX.exec(fullTag);
-    if (!contentMatch || typeof contentMatch[1] !== 'string') {
+    const attrs = new Map<string, string>();
+    const attributes =
+      /\s([^\s="'<>/]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|[^\s"']+)/g;
+    for (const attr of match[2].matchAll(attributes)) {
+      const name = attr[1].toLowerCase();
+      const value = attr[2] ?? attr[3];
+      if (value !== undefined && !attrs.has(name)) {
+        attrs.set(name, decodeHtmlEntities(value).trim());
+      }
+    }
+    if (tag === 'link') {
+      if (/^(?:shortcut\s+)?icon$/i.test(attrs.get('rel') ?? '')) {
+        faviconUrlString ??= attrs.get('href');
+      }
       continue;
     }
 
-    result.set(property, decodeHtmlEntities(contentMatch[1]).trim());
+    const content = attrs.get('content');
+    if (content === undefined) {
+      continue;
+    }
+    if (attrs.get('name')?.toLowerCase().startsWith('description')) {
+      description ??= content;
+    }
+    const property = attrs.get('property');
+    if (property && !metaProperties.has(property)) {
+      metaProperties.set(property, content);
+    }
   }
-
-  return result;
+  return { titleTag, faviconUrlString, description, metaProperties };
 };
 
 export { decodeHtmlEntities, HtmlMetadata, type HtmlMetadataInit };

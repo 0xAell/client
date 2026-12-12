@@ -1,4 +1,4 @@
-FROM node:22.14.0-alpine3.20 AS base
+FROM node:22.24.0-alpine3.24@sha256:c61d3350ca158f233d0089b94230c2225bbad04cf25d7c7b9f7dd1a113ff8a75 AS base
 
 WORKDIR /usr/src/app
 

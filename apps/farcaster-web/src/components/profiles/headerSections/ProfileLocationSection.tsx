@@ -13,7 +13,16 @@ type ProfileLocationSectionProps = {
   user: ApiUser;
 };
 
-const LocationDescriptionRegex = /^(.*?),.*?, (.*?)$/;
+const formatLocation = (description: string): string => {
+  const firstComma = description.indexOf(',');
+  if (firstComma === -1 || /[\n\r\u2028\u2029]/.test(description)) {
+    return description;
+  }
+  const secondComma = description.indexOf(', ', firstComma + 1);
+  return secondComma === -1
+    ? description
+    : description.slice(0, firstComma) + description.slice(secondComma);
+};
 
 const ProfileLocationSection: React.FC<ProfileLocationSectionProps> = ({
   user,
@@ -51,7 +60,7 @@ const ProfileLocationSelf: React.FC<ProfileLocationSectionProps> = ({
     if (!isValidLocation || !location) {
       return '';
     }
-    return location.description.replace(LocationDescriptionRegex, '$1, $2');
+    return formatLocation(location.description);
   }, [location, isValidLocation]);
 
   const onLocationClick = React.useCallback((e: React.SyntheticEvent) => {
@@ -91,10 +100,7 @@ const ProfileLocation: React.FC<ProfileLocationSectionProps> = ({ user }) => {
     return null;
   }
 
-  const formattedLocationString = location.description.replace(
-    LocationDescriptionRegex,
-    '$1, $2',
-  );
+  const formattedLocationString = formatLocation(location.description);
 
   return (
     <LinkToLocationUsers

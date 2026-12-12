@@ -1,5 +1,6 @@
 import { AnalyticsEvent } from 'farcaster-analytics';
 import { EventType, EventV2Props } from 'farcaster-client-hooks';
+import { v4 } from 'uuid';
 
 import { getStorage } from './FastStorageUtils';
 
@@ -109,14 +110,6 @@ const persistPendingBackgroundClose = () => {
   );
 };
 
-const buildFollowingFeedSessionId = () => {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-    return crypto.randomUUID();
-  }
-
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-};
-
 const recoverPendingBackgroundFollowingFeedSessionClose = ({
   trackEvent,
 }: {
@@ -184,7 +177,7 @@ const openFollowingFeedSession = ({
   followingFeedSessionStartedAt = Date.now();
   followingFeedSessionActiveStartedAt = followingFeedSessionStartedAt;
   followingFeedSessionDurationMs = 0;
-  followingFeedSessionId = buildFollowingFeedSessionId();
+  followingFeedSessionId = v4();
   followingFeedSessionFirstInteractionTracked = false;
 
   trackEvent(AnalyticsEvent.FollowingFeedOpen, {

@@ -64,7 +64,7 @@ const getCloudflareImageUrl = ({
   const options = optionsArray.join(',');
 
   if (
-    url.startsWith(WARPCAST_CLOUDFLARE_CDN_PREFIX) &&
+    url.startsWith(`${WARPCAST_CLOUDFLARE_CDN_PREFIX}/`) &&
     (url.endsWith('/original') ||
       url.endsWith('/rectcontain1') ||
       url.endsWith('/rectcontain2') ||
@@ -102,8 +102,8 @@ const getCloudflareImageUrl = ({
   // Cloudflare image but not Farcaster
   // Don't transform these images because their account might have this disabled.
   if (
-    url.startsWith('https://imagedelivery.net') &&
-    url.indexOf('BXluQx4ige9GuW0Ia56BHw') === -1
+    url.startsWith('https://imagedelivery.net/') &&
+    !url.startsWith(`${WARPCAST_CLOUDFLARE_CDN_PREFIX}/`)
   ) {
     return url;
   }
@@ -178,7 +178,7 @@ const processMediasForRendering = ({
     let url = media.staticRaster;
     let thumbnail = media.staticRaster;
 
-    if (url.startsWith(WARPCAST_CLOUDFLARE_CDN_PREFIX)) {
+    if (url.startsWith(`${WARPCAST_CLOUDFLARE_CDN_PREFIX}/`)) {
       url = 'https://wrpcd.net/cdn-cgi/imagedelivery' + new URL(url).pathname;
 
       if (media.mimeType === 'image/gif' && useLowQualityImages) {

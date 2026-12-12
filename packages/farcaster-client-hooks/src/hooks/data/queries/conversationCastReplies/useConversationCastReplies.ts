@@ -54,7 +54,8 @@ export function useConversationCastReplies({
   // Internal state. Stored in a ref because it is updated in the fetcher which we
   // don't want to trigger renders, and because it needs be preserved between renders
   // when castHashPrefix may change
-  const fetchStates = useRef<PrefixesFetchStates>({});
+  // Hashes are external keys. Never resolve them through Object.prototype.
+  const fetchStates = useRef<PrefixesFetchStates>(Object.create(null));
 
   // Since we store all state in a ref, changes won't trigger queries, so
   // we add a dummy update variable that is incremented to trigger queries
@@ -185,7 +186,7 @@ export function useConversationCastReplies({
 
         return acc;
       },
-      {} as Record<string, ApiCast[]>,
+      Object.create(null) as Record<string, ApiCast[]>,
     );
 
     function insertExtraRepliesRecursively(
@@ -262,7 +263,7 @@ export function useConversationCastReplies({
     }) => {
       let thisFetchStates = fetchStates.current[focusedCastHash];
       if (!thisFetchStates) {
-        thisFetchStates = {};
+        thisFetchStates = Object.create(null);
         fetchStates.current[focusedCastHash] = thisFetchStates;
       }
 

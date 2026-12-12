@@ -32,7 +32,11 @@ const EditChannelDescriptionScreen =
           onChannlLoad={onChannelLoad}
           getUpdateAttributes={() =>
             // We don't allow new lines - convert to spaces
-            ({ description: description.trim().replace('\n', ' ') })
+            ({
+              description: description
+                .trim()
+                .replace(/[\r\n\u2028\u2029]+/g, ' '),
+            })
           }
           saveDisabled={() => false}
         >

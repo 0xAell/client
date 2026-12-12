@@ -22,11 +22,19 @@ export type MiniappMetadata = {
 };
 
 export const cleanImageUrl = (imageUrl: string) => {
-  const proxyPrefix = 'https://proxy.wrpcd.net';
-  if (imageUrl.startsWith(proxyPrefix)) {
+  try {
     const url = new URL(imageUrl);
-    const urlParam = url.searchParams.get('url');
-    return urlParam ? decodeURIComponent(urlParam) : imageUrl;
+    if (
+      url.protocol === 'https:' &&
+      url.host === 'proxy.wrpcd.net' &&
+      !url.username &&
+      !url.password
+    ) {
+      const urlParam = url.searchParams.get('url');
+      return urlParam ? decodeURIComponent(urlParam) : imageUrl;
+    }
+  } catch {
+    // Keep relative, malformed or partially encoded image URLs unchanged.
   }
   return imageUrl;
 };

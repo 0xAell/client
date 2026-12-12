@@ -1,5 +1,6 @@
 import { AnalyticsEvent } from 'farcaster-analytics';
 import { EventType, EventV2Props } from 'farcaster-client-hooks';
+import { v4 } from 'uuid';
 
 import { getStorage } from './FastStorageUtils';
 
@@ -108,14 +109,6 @@ const persistPendingBackgroundClose = () => {
   );
 };
 
-const buildHomeFeedSessionId = () => {
-  if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) {
-    return crypto.randomUUID();
-  }
-
-  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-};
-
 const recoverPendingBackgroundHomeFeedSessionClose = ({
   trackEvent,
 }: {
@@ -179,7 +172,7 @@ const openHomeFeedSession = ({ trackEvent }: { trackEvent: TrackEvent }) => {
   homeFeedSessionStartedAt = Date.now();
   homeFeedSessionActiveStartedAt = homeFeedSessionStartedAt;
   homeFeedSessionDurationMs = 0;
-  homeFeedSessionId = buildHomeFeedSessionId();
+  homeFeedSessionId = v4();
   homeFeedSessionFirstInteractionTracked = false;
 
   trackEvent(AnalyticsEvent.HomeFeedOpen, { homeFeedSessionId });
