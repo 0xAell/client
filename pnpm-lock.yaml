@@ -60,7 +60,7 @@ overrides:
   protobufjs@7.6.5: 7.6.6
   css-what@6.2.2: 8.1.0
 
-packageExtensionsChecksum: sha256-Ygn7FjrgmTmsaGkD6Zyfu3WopGP5qwnA722zlG6WHIQ=
+packageExtensionsChecksum: sha256-uWbOnyte75W1FPe86POqnKZN5oWCysnUGtXCp8FZiDo=
 
 patchedDependencies:
   '@ethersproject/signing-key@5.8.0':
@@ -117,6 +117,9 @@ patchedDependencies:
   lucide-react-native@0.542.0:
     hash: 7fbdd053c12819c0acd2b60fb02bd2c30ff21113e1a7401fd85829b4510b38de
     path: patches/lucide-react-native@0.542.0.patch
+  next@15.5.29:
+    hash: 287afd484481e2f9515bf9fc9c1579eb7d84d7b7b18e6ea94d173979fdab50c3
+    path: patches/next@15.5.29.patch
   react-native-draggable-flatlist:
     hash: 20f00d1b36e0d7260fa114b53033e748a25ae42f01d39a9b54b287486a58d42c
     path: patches/react-native-draggable-flatlist.patch
@@ -812,7 +815,7 @@ importers:
         version: link:../farcaster-web
       next:
         specifier: 15.5.29
-        version: 15.5.29(@opentelemetry/api@1.9.1)(@types/node@20.6.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)
+        version: 15.5.29(patch_hash=287afd484481e2f9515bf9fc9c1579eb7d84d7b7b18e6ea94d173979fdab50c3)(@opentelemetry/api@1.9.1)(@types/node@20.6.5)(babel-plugin-react-compiler@1.0.0)(bufferutil@4.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(utf-8-validate@6.0.6)
       react:
         specifier: 19.0.0
         version: 19.0.0
@@ -35272,15 +35275,18 @@ snapshots:
 
   neverthrow@6.2.2: {}
 
-  next@15.5.29(@opentelemetry/api@1.9.1)(@types/node@20.6.5)(babel-plugin-react-compiler@1.0.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0):
+  next@15.5.29(patch_hash=287afd484481e2f9515bf9fc9c1579eb7d84d7b7b18e6ea94d173979fdab50c3)(@opentelemetry/api@1.9.1)(@types/node@20.6.5)(babel-plugin-react-compiler@1.0.0)(bufferutil@4.1.0)(react-dom@19.0.0(react@19.0.0))(react@19.0.0)(utf-8-validate@6.0.6):
     dependencies:
       '@next/env': 15.5.29
       '@swc/helpers': 0.5.15
       caniuse-lite: 1.0.30001788
+      cross-spawn: 7.1.2
       postcss: 8.5.23
       react: 19.0.0
       react-dom: 19.0.0(react@19.0.0)
       styled-jsx: 5.1.6(react@19.0.0)
+      terser: 5.51.3
+      ws: 8.23.1(bufferutil@4.1.0)(utf-8-validate@6.0.6)
     optionalDependencies:
       '@next/swc-darwin-arm64': 15.5.29
       '@next/swc-darwin-x64': 15.5.29
@@ -35297,6 +35303,8 @@ snapshots:
       - '@babel/core'
       - '@types/node'
       - babel-plugin-macros
+      - bufferutil
+      - utf-8-validate
 
   no-case@3.0.4:
     dependencies:
