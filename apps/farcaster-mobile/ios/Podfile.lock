@@ -583,7 +583,7 @@ PODS:
   - MMKV (2.4.0):
     - MMKVCore (~> 2.4.0)
   - MMKVCore (2.4.0)
-  - OpenSSL-Universal (3.6.0000)
+  - OpenSSL-Universal (3.6.5000)
   - OpenTelemetry-Swift-Api (2.3.0)
   - PostHog (3.42.1)
   - posthog-react-native-session-replay (1.5.1):
@@ -4154,6 +4154,7 @@ DEPENDENCIES:
   - "LiveKitExpoPlugin (from `../../../node_modules/.pnpm/@livekit+react-native-expo-plugin@1.0.2_@livekit+react-native@2.10.3_@livekit+react-nat_9f5856a631a3d68a2dff715c36bd417d/node_modules/@livekit/react-native-expo-plugin/ios`)"
   - MMKV (= 2.4.0)
   - MMKVCore (= 2.4.0)
+  - OpenSSL-Universal (from `OpenSSL-Universal.podspec.json`)
   - "posthog-react-native-session-replay (from `../../../node_modules/.pnpm/posthog-react-native-session-replay@1.5.1_react-native@0.83.6_@babel+core@7.29.0_@react_b0aa659cb097929bde1847a65cf2f640/node_modules/posthog-react-native-session-replay`)"
   - "RCT-Folly (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)"
   - "RCTDeprecation (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)"
@@ -4283,7 +4284,6 @@ SPEC REPOS:
     - libwebp
     - MMKV
     - MMKVCore
-    - OpenSSL-Universal
     - OpenTelemetry-Swift-Api
     - PostHog
     - PromisesObjC
@@ -4434,6 +4434,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@babel+core@7.29.0_@react-nati_68c8128951a42cacdf8bfc56a132ebc5/node_modules/@livekit/react-native-webrtc"
   LiveKitExpoPlugin:
     :path: "../../../node_modules/.pnpm/@livekit+react-native-expo-plugin@1.0.2_@livekit+react-native@2.10.3_@livekit+react-nat_9f5856a631a3d68a2dff715c36bd417d/node_modules/@livekit/react-native-expo-plugin/ios"
+  OpenSSL-Universal:
+    :podspec: OpenSSL-Universal.podspec.json
   posthog-react-native-session-replay:
     :path: "../../../node_modules/.pnpm/posthog-react-native-session-replay@1.5.1_react-native@0.83.6_@babel+core@7.29.0_@react_b0aa659cb097929bde1847a65cf2f640/node_modules/posthog-react-native-session-replay"
   RCT-Folly:
@@ -4725,7 +4727,7 @@ SPEC CHECKSUMS:
   LiveKitExpoPlugin: 244fe0ae6c8226121a2257a2408749ea10c5e11c
   MMKV: 86859fdfa2b0b21db1fd6e48788474a6416a2c77
   MMKVCore: 3d16ce9f7d411e135020915fde98a056859a1efa
-  OpenSSL-Universal: 9110d21982bb7e8b22a962b6db56a8aa805afde7
+  OpenSSL-Universal: 52f9d773d83d991eea630b478e32aa5b41f543d9
   OpenTelemetry-Swift-Api: 3d77582ab6837a63b65bf7d2eacc57d8f2595edd
   PostHog: 148d2d62bac68c6da50a2325030b3fb2d6bca95b
   posthog-react-native-session-replay: c76f64c5cf579a50339e5d546309ba528bf13235
@@ -4842,6 +4844,6 @@ SPEC CHECKSUMS:
   Yoga: cf2a67aa1c8a225f0cb98a5f531d6f305d3f12e5
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: 67bf6ddeec09b1387ad9647662013394460d1682
+PODFILE CHECKSUM: 3dc8b9a17de82593de96e57ce42a363145aaec4d
 
 COCOAPODS: 1.16.2

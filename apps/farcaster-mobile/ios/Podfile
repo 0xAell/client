@@ -49,6 +49,8 @@ target 'Farcaster' do
   use_frameworks! :linkage => podfile_properties['ios.useFrameworks'].to_sym if podfile_properties['ios.useFrameworks']
   use_frameworks! :linkage => ENV['USE_FRAMEWORKS'].to_sym if ENV['USE_FRAMEWORKS']
 
+  # CocoaPods trunk stops at 3.6.2. Pin the upstream 3.6.5 framework by digest.
+  pod 'OpenSSL-Universal', :podspec => 'OpenSSL-Universal.podspec.json'
   pod 'CryptoSwift', '~> 1.6'
   pod 'SQLite.swift', '~> 0.14'
   pod 'AppCheckCore', '11.2.0'
