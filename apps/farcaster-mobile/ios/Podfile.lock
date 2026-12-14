@@ -527,11 +527,11 @@ PODS:
     - KSCrash/Core
   - KSCrash/ReportingCore (2.5.0):
     - KSCrash/Core
-  - libavif/core (1.0.0)
-  - libavif/libdav1d (1.0.0):
+  - libavif/core (1.4.2)
+  - libavif/libdav1d (1.4.2):
     - libavif/core
     - libdav1d (>= 0.6.0)
-  - libdav1d (1.2.0)
+  - libdav1d (1.2.0.1)
   - libwebp (1.5.0):
     - libwebp/demux (= 1.5.0)
     - libwebp/mux (= 1.5.0)
@@ -4149,6 +4149,8 @@ DEPENDENCIES:
   - "glog (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/third-party-podspecs/glog.podspec`)"
   - GoogleUtilities
   - "hermes-engine (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)"
+  - libavif/libdav1d (from `libavif.podspec`)
+  - libdav1d (from `libdav1d.podspec`)
   - "livekit-react-native (from `../../../node_modules/.pnpm/@livekit+react-native@2.10.3_@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@_e88924a205c61abf511d003f5a82f8d8/node_modules/@livekit/react-native`)"
   - "livekit-react-native-webrtc (from `../../../node_modules/.pnpm/@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@babel+core@7.29.0_@react-nati_68c8128951a42cacdf8bfc56a132ebc5/node_modules/@livekit/react-native-webrtc`)"
   - "LiveKitExpoPlugin (from `../../../node_modules/.pnpm/@livekit+react-native-expo-plugin@1.0.2_@livekit+react-native@2.10.3_@livekit+react-nat_9f5856a631a3d68a2dff715c36bd417d/node_modules/@livekit/react-native-expo-plugin/ios`)"
@@ -4279,8 +4281,6 @@ SPEC REPOS:
     - FirebaseCoreInternal
     - GoogleUtilities
     - KSCrash
-    - libavif
-    - libdav1d
     - libwebp
     - MMKV
     - MMKVCore
@@ -4428,6 +4428,10 @@ EXTERNAL SOURCES:
   hermes-engine:
     :podspec: "../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-v0.14.1
+  libavif:
+    :podspec: libavif.podspec
+  libdav1d:
+    :podspec: libdav1d.podspec
   livekit-react-native:
     :path: "../../../node_modules/.pnpm/@livekit+react-native@2.10.3_@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@_e88924a205c61abf511d003f5a82f8d8/node_modules/@livekit/react-native"
   livekit-react-native-webrtc:
@@ -4719,8 +4723,8 @@ SPEC CHECKSUMS:
   GoogleUtilities: 00c88b9a86066ef77f0da2fab05f65d7768ed8e1
   hermes-engine: fe21634b155fbdc05637354f511ace9d95ab132e
   KSCrash: 80e1e24eaefbe5134934ae11ca8d7746586bc2ed
-  libavif: 5f8e715bea24debec477006f21ef9e95432e254d
-  libdav1d: 23581a4d8ec811ff171ed5e2e05cd27bad64c39f
+  libavif: a732266427bc49172ca40792e20066ea94e9c025
+  libdav1d: 0ec4d1f961c1cb6cd2caea7a2ebbb023a1561bb9
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
   livekit-react-native: 9ac2c1a41b7bdcab10d7a9e82d0d2eefaf7f4668
   livekit-react-native-webrtc: a9a45c67543105a40192b144809513e5ab266d0a
@@ -4844,6 +4848,6 @@ SPEC CHECKSUMS:
   Yoga: cf2a67aa1c8a225f0cb98a5f531d6f305d3f12e5
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: 3dc8b9a17de82593de96e57ce42a363145aaec4d
+PODFILE CHECKSUM: 473a5068c0b92a8e5e6cb873d8c87b9d6ce8fce6
 
 COCOAPODS: 1.16.2
