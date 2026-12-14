@@ -4,8 +4,8 @@
   },
   "build": {
     "base": {
-      "node": "24.3.0",
-      "pnpm": "10.8.1",
+      "node": "24.24.0",
+      "pnpm": "11.29.1",
       "ios": {
         "cocoapods": "1.16.2",
         "resourceClass": "large"
