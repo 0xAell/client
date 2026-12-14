@@ -114,6 +114,13 @@
       "css-what@6.2.2": "8.1.0"
     },
     "packageExtensions": {
+      "next@15.5.29": {
+        "dependencies": {
+          "cross-spawn": "7.1.2",
+          "terser": "5.51.3",
+          "ws": "8.23.1"
+        }
+      },
       "eslint-config-custom": {
         "peerDependencies": {
           "typescript": "*"
@@ -121,6 +128,7 @@
       }
     },
     "patchedDependencies": {
+      "next@15.5.29": "patches/next@15.5.29.patch",
       "@ethersproject/signing-key@5.8.0": "patches/@ethersproject__signing-key@5.8.0.patch",
       "zod@4.6.6": "patches/zod@4.6.6.patch",
       "zod@3.25.76": "patches/zod@3.25.76.patch",

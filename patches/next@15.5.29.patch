@@ -1,0 +1,30 @@
+diff --git a/dist/compiled/cross-spawn/index.js b/dist/compiled/cross-spawn/index.js
+deleted file mode 100644
+index 1b2826b67d2f995036a0bc930c3c86189c6a5da7..0000000000000000000000000000000000000000
+diff --git a/dist/compiled/cross-spawn/index.js b/dist/compiled/cross-spawn/index.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..39fd7cc32dcb0ac8f0ab419a1e2f6bf5c12b9935
+--- /dev/null
++++ b/dist/compiled/cross-spawn/index.js
+@@ -0,0 +1 @@
++module.exports = require("cross-spawn");
+diff --git a/dist/compiled/terser/bundle.min.js b/dist/compiled/terser/bundle.min.js
+deleted file mode 100644
+index 212061892e76dbafca02c1a8818b52ecb94454e7..0000000000000000000000000000000000000000
+diff --git a/dist/compiled/terser/bundle.min.js b/dist/compiled/terser/bundle.min.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..0905eaf5e41e5da5709bd977ba83e4ad60d43a50
+--- /dev/null
++++ b/dist/compiled/terser/bundle.min.js
+@@ -0,0 +1 @@
++module.exports = require("terser");
+diff --git a/dist/compiled/ws/index.js b/dist/compiled/ws/index.js
+deleted file mode 100644
+index 1ccdf5f68d7db6b2d105b27e6e0d3ada16c3e6d4..0000000000000000000000000000000000000000
+diff --git a/dist/compiled/ws/index.js b/dist/compiled/ws/index.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..104c2b17233bb6a95e5ce018de2c9c0e53e5752d
+--- /dev/null
++++ b/dist/compiled/ws/index.js
+@@ -0,0 +1 @@
++module.exports = require("ws");
