@@ -4061,7 +4061,7 @@ PODS:
     - SDWebImage/Core (= 5.21.7)
   - SDWebImage/Core (5.21.7)
   - SDWebImageAVIFCoder (0.11.1):
-    - libavif/core (>= 0.11.0)
+    - libavif/core (= 1.4.2)
     - SDWebImage (~> 5.10)
   - SDWebImageSVGCoder (1.7.0):
     - SDWebImage/Core (~> 5.6)
@@ -4257,6 +4257,7 @@ DEPENDENCIES:
   - "RNScreens (from `../../../node_modules/.pnpm/react-native-screens@4.25.0_react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-_03a22f3d8f5d46325c558e3a3577f268/node_modules/react-native-screens`)"
   - "RNSVG (from `../../../node_modules/.pnpm/react-native-svg@15.15.4_react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-con_59d3155ffe10be01241196f8f1dc91bd/node_modules/react-native-svg`)"
   - "RNWorklets (from `../../../node_modules/.pnpm/react-native-worklets@0.9.1_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babe_898e5d8db8cc760989e2e0ff2a2acedf/node_modules/react-native-worklets`)"
+  - SDWebImageAVIFCoder (from `SDWebImageAVIFCoder.podspec`)
   - SocketRocket (~> 0.7.1)
   - SQLite.swift (~> 0.14)
   - "Yoga (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/ReactCommon/yoga`)"
@@ -4290,7 +4291,6 @@ SPEC REPOS:
     - ReachabilitySwift
     - React-Codegen
     - SDWebImage
-    - SDWebImageAVIFCoder
     - SDWebImageSVGCoder
     - SDWebImageWebPCoder
     - SocketRocket
@@ -4638,6 +4638,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/react-native-svg@15.15.4_react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-con_59d3155ffe10be01241196f8f1dc91bd/node_modules/react-native-svg"
   RNWorklets:
     :path: "../../../node_modules/.pnpm/react-native-worklets@0.9.1_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babe_898e5d8db8cc760989e2e0ff2a2acedf/node_modules/react-native-worklets"
+  SDWebImageAVIFCoder:
+    :podspec: SDWebImageAVIFCoder.podspec
   Yoga:
     :path: "../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/ReactCommon/yoga"
 
@@ -4837,7 +4839,7 @@ SPEC CHECKSUMS:
   RNSVG: 3405336c4507ee0bafb02b08058d57216daa2c50
   RNWorklets: d005adb6f65cee8ff7f7e8540bf6e8bc29289f45
   SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
-  SDWebImageAVIFCoder: afe194a084e851f70228e4be35ef651df0fc5c57
+  SDWebImageAVIFCoder: d083dcd02ac70e202a356fda379ccf2148c6d65c
   SDWebImageSVGCoder: 15a300a97ec1c8ac958f009c02220ac0402e936c
   SDWebImageWebPCoder: e38c0a70396191361d60c092933e22c20d5b1380
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
@@ -4848,6 +4850,6 @@ SPEC CHECKSUMS:
   Yoga: cf2a67aa1c8a225f0cb98a5f531d6f305d3f12e5
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: 473a5068c0b92a8e5e6cb873d8c87b9d6ce8fce6
+PODFILE CHECKSUM: 503c95727df276a78addce728f3b3feb531278d1
 
 COCOAPODS: 1.16.2
