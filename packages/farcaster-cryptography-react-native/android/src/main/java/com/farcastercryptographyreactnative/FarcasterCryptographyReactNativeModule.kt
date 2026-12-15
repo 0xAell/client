@@ -1635,10 +1635,10 @@ class FarcasterCryptographyReactNativeModule(reactContext: ReactApplicationConte
           val skewedTimestamp = info.lastReadTime + 30000
           it.execSQL(
             "UPDATE ${ConversationMessagesContract.TABLE_NAME} SET ${ConversationMessagesContract.COLUMN_MESSAGE_TYPE} = ? WHERE ${ConversationMessagesContract.COLUMN_CONVERSATION_ID} = ? AND ${ConversationMessagesContract.COLUMN_TIMESTAMP} <= ?;",
-            arrayOf("read", info.conversationId, skewedTimestamp))
+            arrayOf<Any>("read", info.conversationId, skewedTimestamp))
           it.execSQL(
             "UPDATE ${ConversationsContract.TABLE_NAME} SET ${ConversationsContract.COLUMN_LAST_READ_TIME} = ? WHERE ${ConversationsContract.COLUMN_CONVERSATION_ID} = ?;",
-            arrayOf(skewedTimestamp, info.conversationId))
+            arrayOf<Any>(skewedTimestamp, info.conversationId))
         }
       }
 
