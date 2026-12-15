@@ -1,0 +1,11 @@
+// Only used when the library is built without the React Native host.
+pluginManagement {
+  resolutionStrategy {
+    eachPlugin {
+      if (requested.id.id == 'org.jetbrains.kotlin.plugin.serialization') {
+        useVersion(providers.gradleProperty('FarcasterCryptographyReactNative_kotlinVersion').get())
+      }
+    }
+  }
+}
+rootProject.name = 'farcaster-cryptography-react-native'
