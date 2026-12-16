@@ -11,7 +11,7 @@ FROM base AS build
 RUN <<EOF
   apk update --no-cache
   apk add --no-cache make g++ python3 py3-pip                 # For building native extensions
-  corepack enable && corepack prepare pnpm@10.8.1 --activate  # Installs pnpm
+  corepack enable && corepack prepare pnpm@11.29.1 --activate  # Installs pnpm
 EOF
 
 # Don't install Husky pre-commit hooks since we don't need them in the container

@@ -28,3 +28,13 @@ index 0000000000000000000000000000000000000000..104c2b17233bb6a95e5ce018de2c9c0e
 +++ b/dist/compiled/ws/index.js
 @@ -0,0 +1 @@
 +module.exports = require("ws");
+diff --git a/dist/compiled/semver/index.js b/dist/compiled/semver/index.js
+deleted file mode 100644
+index b7f20178021c38d4bbb88a0d3cacdaf909157019..0000000000000000000000000000000000000000
+diff --git a/dist/compiled/semver/index.js b/dist/compiled/semver/index.js
+new file mode 100644
+index 0000000000000000000000000000000000000000..9cc7db4f47703e10f098274d73012dcc1bd67c70
+--- /dev/null
++++ b/dist/compiled/semver/index.js
+@@ -0,0 +1 @@
++module.exports = require("semver");
