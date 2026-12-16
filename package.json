@@ -15,7 +15,7 @@
     "nuke": "ts-node bin/nuke.ts",
     "pin:versions": "ts-node bin/pinVersions.ts",
     "prepare": "[ \"$HUSKY\" != 0 ] && husky install || echo Husky disabled",
-    "postinstall": "pnpm-sync prepare -l pnpm-lock.yaml --store=node_modules/.pnpm",
+    "postinstall": "node bin/patch-jiti.mjs && pnpm-sync prepare -l pnpm-lock.yaml --store=node_modules/.pnpm",
     "publish:mobile": "node_modules/.bin/ts-node bin/publishHooks.ts",
     "test": "pnpm --filter '*' --parallel --aggregate-output test",
     "turbo:build:packages": "turbo run build pnpm:sync --filter=./packages/**",
