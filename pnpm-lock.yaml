@@ -82,6 +82,7 @@ patchedDependencies:
   metro@0.83.6: 4973cd7155a9802aebeadad8943c294bbca18158dd038c46890afd780975c8b7
   metro@0.83.7: 4973cd7155a9802aebeadad8943c294bbca18158dd038c46890afd780975c8b7
   next@15.5.29: e788bede32ece2b98ee3708a9721d8aa4c88ffad832af2d29f0d570ec6845f66
+  playwright@1.66.0: 7c10c988e73f1e83ef2ad0552942b238692b246be5af72d99e5c4e9eeb799316
   react-native-draggable-flatlist: 20f00d1b36e0d7260fa114b53033e748a25ae42f01d39a9b54b287486a58d42c
   react-native-iap@12.16.4: c90c4429a65628d6154d1bd65a391b0bba1e90e1062344062c0eeabc56764743
   react-native-mmkv@2.12.2: 6834f280029adf9dc0619842ca98c50cdaa02a8b5991d90cedfd79f37796772e
@@ -129,7 +130,7 @@ importers:
         version: 15.5.2
       playwright:
         specifier: ^1.66.0
-        version: 1.66.0
+        version: 1.66.0(patch_hash=7c10c988e73f1e83ef2ad0552942b238692b246be5af72d99e5c4e9eeb799316)
       pnpm-sync:
         specifier: ^0.3.5
         version: 0.3.5(@types/node@18.19.130)
@@ -35918,7 +35919,7 @@ snapshots:
 
   playwright-core@1.66.0: {}
 
-  playwright@1.66.0:
+  playwright@1.66.0(patch_hash=7c10c988e73f1e83ef2ad0552942b238692b246be5af72d99e5c4e9eeb799316):
     dependencies:
       playwright-core: 1.66.0
 

@@ -91,6 +91,7 @@ patchedDependencies:
   metro@0.83.6: patches/metro-0.83.6.patch
   metro@0.83.7: patches/metro-0.83.7.patch
   next@15.5.29: patches/next@15.5.29.patch
+  playwright@1.66.0: patches/playwright@1.66.0.patch
   react-native-draggable-flatlist: patches/react-native-draggable-flatlist.patch
   react-native-iap@12.16.4: patches/react-native-iap@12.16.4.patch
   react-native-mmkv@2.12.2: patches/react-native-mmkv@2.12.2.patch
