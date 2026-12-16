@@ -218,6 +218,15 @@ configurations.configureEach {
 }
 
 dependencies {
+    // Keep the transitive security floors in both debug and release graphs.
+    constraints {
+        // bcutil 1.81 restricts the provider to the affected 1.81 line.
+        implementation("org.bouncycastle:bcutil-jdk15to18:1.87")
+        implementation("org.bouncycastle:bcprov-jdk15to18:1.87")
+        implementation("com.google.guava:guava:33.7.2-android")
+        implementation("commons-io:commons-io:2.14.0")
+    }
+
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     def isGifEnabled = (findProperty('expo.gif.enabled') ?: "") == "true";
