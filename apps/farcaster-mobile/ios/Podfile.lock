@@ -527,11 +527,11 @@ PODS:
     - KSCrash/Core
   - KSCrash/ReportingCore (2.5.0):
     - KSCrash/Core
-  - libavif/core (1.0.0)
-  - libavif/libdav1d (1.0.0):
+  - libavif/core (1.4.2)
+  - libavif/libdav1d (1.4.2):
     - libavif/core
     - libdav1d (>= 0.6.0)
-  - libdav1d (1.2.0)
+  - libdav1d (1.2.0.1)
   - libwebp (1.5.0):
     - libwebp/demux (= 1.5.0)
     - libwebp/mux (= 1.5.0)
@@ -583,7 +583,7 @@ PODS:
   - MMKV (2.4.0):
     - MMKVCore (~> 2.4.0)
   - MMKVCore (2.4.0)
-  - OpenSSL-Universal (3.6.0000)
+  - OpenSSL-Universal (3.6.5000)
   - OpenTelemetry-Swift-Api (2.3.0)
   - PostHog (3.42.1)
   - posthog-react-native-session-replay (1.5.1):
@@ -4061,7 +4061,7 @@ PODS:
     - SDWebImage/Core (= 5.21.7)
   - SDWebImage/Core (5.21.7)
   - SDWebImageAVIFCoder (0.11.1):
-    - libavif/core (>= 0.11.0)
+    - libavif/core (= 1.4.2)
     - SDWebImage (~> 5.10)
   - SDWebImageSVGCoder (1.7.0):
     - SDWebImage/Core (~> 5.6)
@@ -4149,11 +4149,14 @@ DEPENDENCIES:
   - "glog (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/third-party-podspecs/glog.podspec`)"
   - GoogleUtilities
   - "hermes-engine (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec`)"
+  - libavif/libdav1d (from `libavif.podspec`)
+  - libdav1d (from `libdav1d.podspec`)
   - "livekit-react-native (from `../../../node_modules/.pnpm/@livekit+react-native@2.10.3_@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@_e88924a205c61abf511d003f5a82f8d8/node_modules/@livekit/react-native`)"
   - "livekit-react-native-webrtc (from `../../../node_modules/.pnpm/@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@babel+core@7.29.0_@react-nati_68c8128951a42cacdf8bfc56a132ebc5/node_modules/@livekit/react-native-webrtc`)"
   - "LiveKitExpoPlugin (from `../../../node_modules/.pnpm/@livekit+react-native-expo-plugin@1.0.2_@livekit+react-native@2.10.3_@livekit+react-nat_9f5856a631a3d68a2dff715c36bd417d/node_modules/@livekit/react-native-expo-plugin/ios`)"
   - MMKV (= 2.4.0)
   - MMKVCore (= 2.4.0)
+  - OpenSSL-Universal (from `OpenSSL-Universal.podspec.json`)
   - "posthog-react-native-session-replay (from `../../../node_modules/.pnpm/posthog-react-native-session-replay@1.5.1_react-native@0.83.6_@babel+core@7.29.0_@react_b0aa659cb097929bde1847a65cf2f640/node_modules/posthog-react-native-session-replay`)"
   - "RCT-Folly (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/third-party-podspecs/RCT-Folly.podspec`)"
   - "RCTDeprecation (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/ReactApple/Libraries/RCTFoundation/RCTDeprecation`)"
@@ -4254,6 +4257,7 @@ DEPENDENCIES:
   - "RNScreens (from `../../../node_modules/.pnpm/react-native-screens@4.25.0_react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-_03a22f3d8f5d46325c558e3a3577f268/node_modules/react-native-screens`)"
   - "RNSVG (from `../../../node_modules/.pnpm/react-native-svg@15.15.4_react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-con_59d3155ffe10be01241196f8f1dc91bd/node_modules/react-native-svg`)"
   - "RNWorklets (from `../../../node_modules/.pnpm/react-native-worklets@0.9.1_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babe_898e5d8db8cc760989e2e0ff2a2acedf/node_modules/react-native-worklets`)"
+  - SDWebImageAVIFCoder (from `SDWebImageAVIFCoder.podspec`)
   - SocketRocket (~> 0.7.1)
   - SQLite.swift (~> 0.14)
   - "Yoga (from `../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/ReactCommon/yoga`)"
@@ -4278,19 +4282,15 @@ SPEC REPOS:
     - FirebaseCoreInternal
     - GoogleUtilities
     - KSCrash
-    - libavif
-    - libdav1d
     - libwebp
     - MMKV
     - MMKVCore
-    - OpenSSL-Universal
     - OpenTelemetry-Swift-Api
     - PostHog
     - PromisesObjC
     - ReachabilitySwift
     - React-Codegen
     - SDWebImage
-    - SDWebImageAVIFCoder
     - SDWebImageSVGCoder
     - SDWebImageWebPCoder
     - SocketRocket
@@ -4428,12 +4428,18 @@ EXTERNAL SOURCES:
   hermes-engine:
     :podspec: "../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/sdks/hermes-engine/hermes-engine.podspec"
     :tag: hermes-v0.14.1
+  libavif:
+    :podspec: libavif.podspec
+  libdav1d:
+    :podspec: libdav1d.podspec
   livekit-react-native:
     :path: "../../../node_modules/.pnpm/@livekit+react-native@2.10.3_@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@_e88924a205c61abf511d003f5a82f8d8/node_modules/@livekit/react-native"
   livekit-react-native-webrtc:
     :path: "../../../node_modules/.pnpm/@livekit+react-native-webrtc@144.0.0_react-native@0.83.6_@babel+core@7.29.0_@react-nati_68c8128951a42cacdf8bfc56a132ebc5/node_modules/@livekit/react-native-webrtc"
   LiveKitExpoPlugin:
     :path: "../../../node_modules/.pnpm/@livekit+react-native-expo-plugin@1.0.2_@livekit+react-native@2.10.3_@livekit+react-nat_9f5856a631a3d68a2dff715c36bd417d/node_modules/@livekit/react-native-expo-plugin/ios"
+  OpenSSL-Universal:
+    :podspec: OpenSSL-Universal.podspec.json
   posthog-react-native-session-replay:
     :path: "../../../node_modules/.pnpm/posthog-react-native-session-replay@1.5.1_react-native@0.83.6_@babel+core@7.29.0_@react_b0aa659cb097929bde1847a65cf2f640/node_modules/posthog-react-native-session-replay"
   RCT-Folly:
@@ -4632,6 +4638,8 @@ EXTERNAL SOURCES:
     :path: "../../../node_modules/.pnpm/react-native-svg@15.15.4_react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-con_59d3155ffe10be01241196f8f1dc91bd/node_modules/react-native-svg"
   RNWorklets:
     :path: "../../../node_modules/.pnpm/react-native-worklets@0.9.1_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babe_898e5d8db8cc760989e2e0ff2a2acedf/node_modules/react-native-worklets"
+  SDWebImageAVIFCoder:
+    :podspec: SDWebImageAVIFCoder.podspec
   Yoga:
     :path: "../../../node_modules/.pnpm/react-native@0.83.6_@babel+core@7.29.0_@react-native+metro-config@0.74.89_@babel+core@7_d7fc89a2d27c139180cd966bd0d79ea8/node_modules/react-native/ReactCommon/yoga"
 
@@ -4717,15 +4725,15 @@ SPEC CHECKSUMS:
   GoogleUtilities: 00c88b9a86066ef77f0da2fab05f65d7768ed8e1
   hermes-engine: fe21634b155fbdc05637354f511ace9d95ab132e
   KSCrash: 80e1e24eaefbe5134934ae11ca8d7746586bc2ed
-  libavif: 5f8e715bea24debec477006f21ef9e95432e254d
-  libdav1d: 23581a4d8ec811ff171ed5e2e05cd27bad64c39f
+  libavif: a732266427bc49172ca40792e20066ea94e9c025
+  libdav1d: 0ec4d1f961c1cb6cd2caea7a2ebbb023a1561bb9
   libwebp: 02b23773aedb6ff1fd38cec7a77b81414c6842a8
   livekit-react-native: 9ac2c1a41b7bdcab10d7a9e82d0d2eefaf7f4668
   livekit-react-native-webrtc: a9a45c67543105a40192b144809513e5ab266d0a
   LiveKitExpoPlugin: 244fe0ae6c8226121a2257a2408749ea10c5e11c
   MMKV: 86859fdfa2b0b21db1fd6e48788474a6416a2c77
   MMKVCore: 3d16ce9f7d411e135020915fde98a056859a1efa
-  OpenSSL-Universal: 9110d21982bb7e8b22a962b6db56a8aa805afde7
+  OpenSSL-Universal: 52f9d773d83d991eea630b478e32aa5b41f543d9
   OpenTelemetry-Swift-Api: 3d77582ab6837a63b65bf7d2eacc57d8f2595edd
   PostHog: 148d2d62bac68c6da50a2325030b3fb2d6bca95b
   posthog-react-native-session-replay: c76f64c5cf579a50339e5d546309ba528bf13235
@@ -4831,7 +4839,7 @@ SPEC CHECKSUMS:
   RNSVG: 3405336c4507ee0bafb02b08058d57216daa2c50
   RNWorklets: d005adb6f65cee8ff7f7e8540bf6e8bc29289f45
   SDWebImage: e9fc87c1aab89a8ab1bbd74eba378c6f53be8abf
-  SDWebImageAVIFCoder: afe194a084e851f70228e4be35ef651df0fc5c57
+  SDWebImageAVIFCoder: 2f969d98269e0ae76fb94b32de6567ce2bd8b45a
   SDWebImageSVGCoder: 15a300a97ec1c8ac958f009c02220ac0402e936c
   SDWebImageWebPCoder: e38c0a70396191361d60c092933e22c20d5b1380
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
@@ -4842,6 +4850,6 @@ SPEC CHECKSUMS:
   Yoga: cf2a67aa1c8a225f0cb98a5f531d6f305d3f12e5
   ZXingObjC: 8898711ab495761b2dbbdec76d90164a6d7e14c5
 
-PODFILE CHECKSUM: 67bf6ddeec09b1387ad9647662013394460d1682
+PODFILE CHECKSUM: 503c95727df276a78addce728f3b3feb531278d1
 
 COCOAPODS: 1.16.2
