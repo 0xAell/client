@@ -9,7 +9,8 @@ import {
 import * as Popover from '@radix-ui/react-popover';
 import * as Select from '@radix-ui/react-select';
 import classNames from 'classnames';
-import { CronExpressionParser } from 'cron-parser';
+// Import only the expression parser so the web bundle excludes Node file I/O.
+import { CronExpressionParser } from 'cron-parser/dist/CronExpressionParser.js';
 import { ApiCastBody, ApiCastDraft, ApiChannel } from 'farcaster-client-data';
 import {
   useDiscardDraftCast,
