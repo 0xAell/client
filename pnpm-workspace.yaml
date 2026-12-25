@@ -28,7 +28,11 @@ overrides:
   react-native-worklets: 0.9.1
   simple-git: 4.0.2
   form-data: 4.0.6
-  axios: 1.20.0
+  axios: 1.22.0
+  es-toolkit@<1.53.1: 1.53.2
+  hono@4: 4.13.26
+  parse5@7: 8.1.1
+  domutils@3: 4.1.0
   ws@6: 6.2.7
   ws@7: 7.5.14
   ws@8: 8.23.1
@@ -82,6 +86,7 @@ patchedDependencies:
   '@react-navigation/elements': patches/@react-navigation__elements.patch
   babel-plugin-module-resolver@5.0.3: patches/babel-plugin-module-resolver@5.0.3.patch
   decode-uri-component@0.5.1: patches/decode-uri-component-0.5.1.patch
+  domutils@4.1.0: patches/domutils@4.1.0.patch
   elliptic@6.6.1: patches/elliptic@6.6.1.patch
   expo-haptics: patches/expo-haptics.patch
   expo-image@55.0.10: patches/expo-image@55.0.10.patch
